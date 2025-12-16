@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/style.css" />
+  </head>
+  <body>
+    <!-- header section -->
+    <header>
+      <div class="w-full h-32 bg-merah px-3">
+        <h2 class="pb-3.5 pt-7 font-Anton text-putih text-3xl">
+          Halo pelanggan
+        </h2>
+        <h5 class="font-Poppins text-xs text-putih">
+          Wah!! kamu memilih menu
+          <span class="font-bold underline">Sushi</span>
+          , pilihan yang bagus!
+        </h5>
+      </div>
+    </header>
+    <!-- end header section -->
+
+    <!-- tombol kembali -->
+    <a
+      href="index.html"
+      class="m-4 text-putih hover:text-red-700 w-10 h-10 bg-hitam rounded-full flex items-center justify-center"
+      ><svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        fill="currentColor"
+        class="bi bi-arrow-left"
+        viewBox="0 0 16 16"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+        /></svg
+    ></a>
+    <!-- end -->
+
+    <!-- fulldesc of menu -->
+    <div class="card bg-amber-600 h-auto p-3.5 mt-10 mx-7 rounded-xl">
+      <div
+        class="img-wrapper h-50 w-full bg-[url(../src/assets/sushi-foto.jpg)] bg-cover bg-center bg-no-repeat rounded-xl"
+      ></div>
+      <div class="desc py-6">
+        <h2 class="font-Anton text-7xl">Sushi</h2>
+        <p class="pt-4">
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Commodi
+          nobis recusandae deleniti incidunt accusamus architecto nam dolores
+          excepturi ducimus corrupti!
+        </p>
+      </div>
+      <span class="pt-5 pb-3 font-extrabold font-Poppins">Rp. 350.000</span>
+    </div>
+    <!-- end fulldesc of menu -->
+
+    <!-- payment method -->
+    <section class="payment mx-7 mt-10 mb-6">
+      <h3 class="font-Anton text-2xl mb-4 text-hitam text-center">
+        Metode Pembayaran
+      </h3>
+      <form class="flex flex-col gap-4" action="#">
+        <label
+          class="flex items-center gap-2 bg-white rounded-lg p-3 cursor-pointer"
+        >
+          <input
+            type="radio"
+            name="payment"
+            value="cash"
+            class="accent-merah"
+            checked
+          />
+          <span class="font-Poppins text-hitam">Tunai (Cash)</span>
+        </label>
+        <label
+          class="flex items-center gap-2 bg-white rounded-lg p-3 cursor-pointer"
+        >
+          <input
+            type="radio"
+            name="payment"
+            value="bank"
+            class="accent-merah"
+          />
+          <span class="font-Poppins text-hitam">Transfer Bank</span>
+        </label>
+        <label
+          class="flex items-center gap-2 bg-white rounded-lg p-3 cursor-pointer"
+        >
+          <input
+            type="radio"
+            name="payment"
+            value="qris"
+            class="accent-merah"
+          />
+          <span class="font-Poppins text-hitam">QRIS</span>
+        </label>
+        <button
+          type="submit"
+          class="mt-4 bg-merah text-putih font-bold py-2 rounded-lg hover:bg-red-700 transition"
+        >
+          Bayar Sekarang
+        </button>
+      </form>
+    </section>
+    <!-- end payment method -->
+
+    <!-- Modal for Bank and QRIS -->
+    <div
+      id="customModal"
+      class="hidden fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-40"
+    >
+      <div
+        class="bg-white p-8 rounded-2xl max-w-[90vw] max-h-[90vh] text-center relative shadow-lg"
+      >
+        <button
+          onclick="closeModal()"
+          class="absolute top-2 right-4 text-2xl text-gray-500 hover:text-red-600"
+        >
+          &times;
+        </button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <script>
+      const modal = document.getElementById("customModal");
+      const modalBody = document.getElementById("modalBody");
+      document.querySelector("form").onsubmit = (e) => {
+        e.preventDefault();
+        const v = e.target.payment.value;
+        modalBody.innerHTML =
+          v === "cash"
+            ? `<h3 class="text-xl font-bold mb-4">Silahkan bayar di kasir</h3>`
+            : v === "bank"
+            ? `<h3 class="text-xl font-bold mb-4">Pilih Bank:</h3>
+                     <ul class="text-left my-4 space-y-2">
+                         <li>1. <span class="font-semibold">BNI</span> - <span class="font-Poppins">1234567890</span></li>
+                         <li>2. <span class="font-semibold">BCA</span> - <span class="font-Poppins">0987654321</span></li>
+                         <li>3. <span class="font-semibold">Mandiri</span> - <span class="font-Poppins">1122334455</span></li>
+                     </ul>
+                     <p class="text-gray-700">Silahkan transfer ke salah satu rekening di atas.</p>`
+            : `<h3 class="text-xl font-bold mb-4">Scan QRIS untuk pembayaran Sushi</h3>
+                     <img src="../src/assets/BAYAR.png" alt="QRIS" class="w-auto h-auto mx-auto my-4 rounded-lg "/>
+                     <p class="text-gray-700">Silahkan scan QR code di atas untuk membayar.</p>`;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      };
+      function closeModal() {
+        modal.classList.remove("flex");
+        modal.classList.add("hidden");
+      }
+    </script>
+  </body>
+</html>

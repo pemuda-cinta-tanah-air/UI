@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/style.css" />
+  </head>
+  <body>
+    <!-- header section -->
+    <header>
+      <div class="w-full h-32 bg-merah px-3">
+        <h2 class="pb-3.5 pt-7 font-Anton text-putih text-3xl">
+          Halo pelanggan
+        </h2>
+        <h5 class="font-Poppins text-xs text-putih">
+          Sekarang kamu sedang berada di
+          <span class="font-bold underline">Meja 1</span>
+        </h5>
+      </div>
+      <!-- end header section -->
+      <section class="lg:px-4 md:px-3">
+        <!-- search bar -->
+        <form
+          action="#"
+          class="mx-auto flex justify-center w-96 lg:w-full md:w-full sm:w-full xl-full"
+        >
+          <input
+            type="text"
+            name="search"
+            id="search"
+            placeholder="Cari makanan mu"
+            class="search px-3 container h-10 rounded-full text-start bg-putih mt-3.5 focus:outline-2 focus:outline-offset-1 focus:outline-gray-400 active:outline-gray-400"
+          />
+          <button
+            type="submit"
+            class="h-10 rounded-full bg-hitam mt-3.5 py-3.5 px-4 ml-2.5 hover:bg-gray-700 cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-search text-white"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"
+              />
+            </svg>
+          </button>
+        </form>
+
+        <!-- end search bar -->
+      </section>
+      <section class="mt-15 mx-5">
+        <!-- choose menu -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+        >
+          <div
+            class="bg-white rounded-lg shadow-md p-4 flex flex-col items-center"
+          >
+            <img
+              src="../src/assets/sushi-foto.jpg"
+              alt="Menu 1"
+              class="w-24 h-24 object-cover rounded-full mb-2"
+            />
+            <h3 class="font-semibold text-lg mb-1">Menu 1</h3>
+            <p class="text-gray-600 text-sm mb-2">Deskripsi singkat menu 1.</p>
+            <button
+              class="bg-merah text-white px-4 py-2 rounded-full hover:bg-red-700 transition"
+            >
+              <a href="pesan-page.html">Pesan</a>
+            </button>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md p-4 flex flex-col items-center"
+          >
+            <img
+              src="../src/assets/sushi-foto.jpg"
+              alt="Menu 2"
+              class="w-24 h-24 object-cover rounded-full mb-2"
+            />
+            <h3 class="font-semibold text-lg mb-1">Menu 2</h3>
+            <p class="text-gray-600 text-sm mb-2">Deskripsi singkat menu 2.</p>
+            <button
+              class="bg-merah text-white px-4 py-2 rounded-full hover:bg-red-700 transition"
+            >
+              <a href="pesan-page.html">Pesan</a>
+            </button>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md p-4 flex flex-col items-center"
+          >
+            <img
+              src="../src/assets/sushi-foto.jpg"
+              alt="Menu 3"
+              class=" object-cover rounded-full mb-2"
+            />
+            <h3 class="font-semibold text-lg mb-1">Menu 3</h3>
+            <p class="text-gray-600 text-sm mb-2">Deskripsi singkat menu 3.</p>
+            <button
+              class="bg-merah text-white px-4 py-2 rounded-full hover:bg-red-700 transition"
+            >
+              <a href="pesan-page.html">Pesan</a>
+            </button>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md p-4 flex flex-col items-center"
+          >
+            <img
+              src="../src/assets/sushi-foto.jpg"
+              alt="Menu 4"
+              class="w-24 h-24 object-cover rounded-full mb-2"
+            />
+            <h3 class="font-semibold text-lg mb-1">Menu 4</h3>
+            <p class="text-gray-600 text-sm mb-2">Deskripsi singkat menu 4.</p>
+            <button
+              class="bg-merah text-white px-4 py-2 rounded-full hover:bg-red-700 transition"
+            >
+              <a href="pesan-page.html">Pesan</a>
+            </button>
+          </div>
+        </div>
+        <!-- end choose menu -->
+      </section>
+    </header>
+  </body>
+</html>
